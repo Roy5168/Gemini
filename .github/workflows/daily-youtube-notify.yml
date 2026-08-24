@@ -1,4 +1,4 @@
-name: 每日 YouTube 推播到 LINE
+name: 每日 YouTube 新片通知
 
 on:
   schedule:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "只印出訊息、不真的送到 LINE"
+        description: "只印出訊息、不真的送出"
         type: boolean
         default: false
 
@@ -15,11 +15,11 @@ permissions:
   contents: write
 
 concurrency:
-  group: daily-youtube-line
+  group: daily-youtube-notify
   cancel-in-progress: false
 
 jobs:
-  push:
+  notify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,17 +30,28 @@ jobs:
 
       - name: 抓最新影片並推播
         env:
+          # 推播管道：填哪一組就送哪裡，可以同時填多組
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
           LINE_TARGET_ID: ${{ secrets.LINE_TARGET_ID }}
-          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          # 要抓什麼
           MODE: ${{ vars.MODE || 'latest' }}
           YT_CHANNEL_ID: ${{ vars.YT_CHANNEL_ID }}
-          YT_VIDEO_URL: ${{ vars.YT_VIDEO_URL }}
+          YT_VIDEO_URL: ${{ vars.YT_VIDEO_URL || 'https://youtu.be/_dhpQVYcQrc' }}
           YT_SEARCH_QUERY: ${{ vars.YT_SEARCH_QUERY }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
           FIXED_URL: ${{ vars.FIXED_URL }}
           MESSAGE_PREFIX: ${{ vars.MESSAGE_PREFIX }}
         run: |
-          python3 scripts/youtube_to_line.py \
+          python3 scripts/youtube_notify.py \
             ${{ inputs.dry_run && '--dry-run' || '' }}
 
       - name: 記錄已推播的影片
