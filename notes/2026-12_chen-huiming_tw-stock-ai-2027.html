@@ -1,0 +1,249 @@
+<meta charset="utf-8">
+<title>台股 AI 2027 佈局筆記</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: 一份要讀、要回頭查的投資筆記
+   IDEA 研究報告式的單欄文章，結論先行，圖表跨出欄寬
+   PICTURE 首屏右側：嘉賓提及的關鍵成長率橫條圖＋本益比消化對照
+   COLOUR 白底、墨黑、群青 #1d2bd8 為主色、磚紅只標風險
+   TYPE Noto Serif TC 標題 + Noto Sans TC / Inter 內文
+   LAYOUT 筆電：標題與結論在左、圖在右；手機：標題、圖、結論依序堆疊 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mute:light-dark(#5d6170,#a4a7b8);--line:light-dark(#dcdee5,#2a2c3d);--soft:light-dark(#f3f4f8,#161827);--blue:light-dark(#1d2bd8,#8d97ff);--blue2:light-dark(#c9cdf7,#2c3480);--red:light-dark(#b5321c,#ff8a73);--redsoft:light-dark(#fbece8,#2a1714)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.25;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 14px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px}
+.src{color:var(--mute);font-size:14px;margin-top:12px}
+.hero{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.verdict{border-left:3px solid var(--blue);padding:4px 0 4px 18px;margin-top:22px;font-size:17.5px}
+.verdict b{color:var(--blue)}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:14px;margin-top:22px}
+.key{border-top:1px solid var(--line);padding-top:10px}
+.key .n{font:600 clamp(26px,3vw,32px)/1.1 Inter,sans-serif;color:var(--blue);white-space:nowrap}
+.key .l{font-size:14px;color:var(--mute);line-height:1.45;margin-top:4px}
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:20px}
+.panel h3{font-size:17px}
+.cap{font-size:13.5px;color:var(--mute);margin:2px 0 14px}
+.bars{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:9px 12px;align-items:center;font-size:14.5px}
+.bars .t{line-height:1.3}
+.bars .t small{display:block;color:var(--mute);font-size:13px}
+.track{height:16px;background:color-mix(in srgb,var(--blue2) 35%,transparent);border-radius:2px;position:relative}
+.fill{position:absolute;top:0;bottom:0;left:0;background:var(--blue);border-radius:2px}
+.fill.rng{background:linear-gradient(90deg,var(--blue) 0 85%,var(--blue2) 85%)}
+.v{font:600 14.5px Inter,sans-serif;white-space:nowrap;text-align:right}
+.pe{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 12px;align-items:center;margin-top:8px;font-size:14.5px}
+.pe .track{height:26px}
+.pe .fill{display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font:600 14px Inter,sans-serif}
+.divider{border:0;border-top:1px solid var(--line);margin:18px 0}
+main .band{padding-block:clamp(22px,3vw,40px)}
+.sec{display:grid;gap:8px 48px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.sec{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}}
+.side{font-size:15px}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.note.risk{background:var(--redsoft);border-color:color-mix(in srgb,var(--red) 35%,transparent)}
+.note.risk h3{color:var(--red)}
+ul,ol{margin:0 0 12px;padding-left:1.3em}
+li{margin-bottom:6px}
+li::marker{color:var(--blue)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--blue);background:color-mix(in srgb,var(--blue2) 45%,transparent);padding:1px 8px;border-radius:3px;margin-right:6px;white-space:nowrap}
+.tag.r{color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-weight:600;border-bottom:2px solid var(--ink);font-size:14px}
+td:first-child{font-weight:600;white-space:nowrap}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:0;margin:10px 0 16px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.flow div{padding:14px 16px;border-right:1px solid var(--line);position:relative}
+.flow div:last-child{border-right:0}
+.flow b{display:block;color:var(--blue);font-size:13.5px;margin-bottom:2px}
+.flow span{font-size:15px;line-height:1.5;display:block}
+.check{list-style:none;padding:0;columns:2 18em;column-gap:40px}
+.check li{break-inside:avoid;padding-left:26px;position:relative;margin-bottom:10px}
+.check li::before{content:"";position:absolute;left:0;top:.45em;width:13px;height:13px;border:1.5px solid var(--blue);border-radius:2px}
+.foot{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;border:0;padding:3px 0;white-space:normal}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:500}.flow div{border-right:0;border-bottom:1px solid var(--line)}.flow div:last-child{border-bottom:0}}
+</style>
+
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <h1>台股 AI 2027 佈局筆記：<br>賣鏟子的台股仍具支撐</h1>
+   <p class="src">來源：永豐金證券《雅竹會客室》訪談｜受訪者：陳慧明（聚芯資本管理合夥人、前外資半導體首席分析師）｜整理日期：2026-12-02</p>
+   <div class="verdict">
+    <p><b>核心結論：</b>近期全球股市修正主因是美國信貸市場資金成本攀升，市場擔心 Data Center 財務能否承擔高資本支出。台股因獲利與現金流強、估值可由成長消化、資金結構健康而相對抗跌。</p>
+    <p style="margin:0">2027 年仍樂觀：四大 CSP 資本支出估約 +35%，佈局重點放在 <b>content value 提升</b>的族群（連接、PCB／載板／CCL、光通訊、800V DC 電力）、<b>Google TPU 供應鏈</b>，以及<b>台積電</b>。</p>
+   </div>
+  </div>
+  <div class="panel" aria-label="關鍵數字圖">
+   <h3>嘉賓提及的 2027 年成長數字</h3>
+   <p class="cap">年增率；橫條依 200% 為滿格。淺色段代表區間上緣。</p>
+   <div class="bars" id="bars"></div>
+   <hr class="divider">
+   <h3>台股主要追蹤公司：成長消化本益比</h3>
+   <p class="cap">嘉賓所追蹤公司之平均值；明年獲利成長 &gt;60%。</p>
+   <div class="pe">
+    <span>今年本益比</span><div class="track"><div class="fill" style="width:100%">約 50 倍</div></div>
+    <span>明年本益比</span><div class="track"><div class="fill" style="width:60%">&lt; 30 倍</div></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="band"><div class="wrap sec">
+ <div>
+  <h2>一、全球股市修正：表面是選舉與資本支出，深層是信貸成本</h2>
+  <div class="flow">
+   <div><b>近一週</b><span>美國選舉結果：市場預期民主黨對 AI Data Center 建置將有更多要求</span></div>
+   <div><b>前一至兩週</b><span>財報季資本支出開得積極（如 Google），股價隨即承壓</span></div>
+   <div><b>深層原因</b><span>美國信貸市場資金成本持續上升、市場資金有限，市場質疑 Data Center 財務承擔能力</span></div>
+  </div>
+  <ul>
+   <li><b>CoreWeave 指標意義：</b>Neocloud 中規模較大的業者，約兩週前其債券殖利率達 <b>15%</b>，隔日股價大跌。若龍頭資金成本已達 15%，較小業者只會更高。</li>
+   <li><b>傳導路徑：</b>美股 → 韓股（先前已發生熔斷，散戶資金支撐力較弱，再度熔斷）→ 台股跟進修正。</li>
+   <li><b>短中期觀察焦點：</b>信貸市場資金面仍是最重要的變數。</li>
+  </ul>
+ </div>
+ <aside class="side note"><h3>筆記重點</h3><p style="margin:0">「資金成本 vs. 算力租賃價格」是貫穿全篇的主軸：資金成本上升而租賃價格未同步上升，就是 Data Center 財務壓力的來源。</p></aside>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>二、台股為何相對抗跌：四項支撐</h2>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>支撐因素</th><th>內容</th><th>相對比較</th></tr></thead>
+  <tbody>
+   <tr><td data-l="支撐因素">1. 亞洲獲利與現金流</td><td data-l="內容">亞洲企業今年可賺超過 6,000 億美元，現金流增加約 3,000 億美元；有預估 2028 年現金流可逾 8,000 億美元。AI Server 的大宗在台灣。</td><td data-l="相對比較">華爾街重視資本支出與現金流，亞洲優於美國</td></tr>
+   <tr><td data-l="支撐因素">2. 獲利確定性</td><td data-l="內容">三星第一季獲利已比台積電多近 50%，但記憶體有週期疑慮；美國基金經理人若要賣，會先賣週期性較高者。</td><td data-l="相對比較">台股確定性高於韓股</td></tr>
+   <tr><td data-l="支撐因素">3. 資金結構健康</td><td data-l="內容">台股未經歷上次熔斷，籌碼與資金架構較健康。</td><td data-l="相對比較">韓股散戶資金支撐較弱</td></tr>
+   <tr><td data-l="支撐因素">4. 估值可被成長消化</td><td data-l="內容">追蹤公司今年本益比約 50 倍，明年獲利成長平均逾 60%，明年本益比可能不到 30 倍；以後年 PEG 看相當便宜。</td><td data-l="相對比較">「賣鏟子」者最受惠</td></tr>
+  </tbody>
+ </table></div>
+ <div class="note" style="margin-top:16px"><h3>韓股的關鍵疑慮：記憶體週期</h3><p style="margin:0">即使是超級週期，市場仍擔心記憶體價格明年見頂。股價通常領先 6～12 個月反映，只要價格見頂的預期出現，資金就會對現在進場的風險有所顧慮。</p></div>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+ <div>
+  <h2>三、2027 年 AI 伺服器：規格改變帶動 content value 移轉</h2>
+  <p><b>規格主軸：</b>NVIDIA Rubin Ultra。Oberon 架構延續今年，但為八個機櫃；市場討論 NVL144、NVL576，甚至兩者並行。</p>
+  <p><b>記憶體占 BOM 成本：</b>Blackwell → Vera Rubin 200，記憶體占比由約 15% 升至約 28%，帶動今年 HBM → DDR5 → DDR4 全面缺貨。</p>
+  <p><b>2027 年的變化：</b>記憶體缺口目前約 30%，明年恐更嚴重，NVIDIA 傾向「降規」，讓記憶體占 BOM 維持在約 26～28%，把增加的成本放在 <b>connectivity</b>，因為機櫃出貨越多對 NVIDIA 越有利。推論（inference）仍使記憶體需求增加，但增幅不如原先預期。</p>
+  <h3 style="margin-top:18px">content value 增加的族群</h3>
+  <p><span class="tag">連接 Connectivity</span><span class="tag">PCB</span><span class="tag">載板</span><span class="tag">CCL</span><span class="tag">光通訊（光引擎、FAU）</span><span class="tag">800V DC 電力（明年初）</span></p>
+ </div>
+ <aside class="side note"><h3>投資含意</h3><p>記憶體仍成長但「增速放緩」；相對增幅最大者在連接、PCB 與光通訊。</p><p style="margin:0">選股方向：找出規格改變後 <b>單機櫃價值量（content value）明顯提升</b>的零組件。</p></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+ <div>
+  <h2>四、Data Center 泡沫論：馬斯克「倒閉說」的真意</h2>
+  <p>馬斯克在 SpaceX 法說會上預言明年美國將有大量 Data Center 倒閉。嘉賓解讀：這句話<b>符合邏輯，但也符合他自身利益</b>。</p>
+  <ul>
+   <li><b>SpaceX 營收：</b>去年約 200 多億美元；今年底年化營收（ARR，11 或 12 月營收 × 12）可達 1,000 億美元；明年目標 5,000 億～1 兆美元，成長主要來自 Data Center 業務。</li>
+   <li><b>商業模式：</b>多為短約（Anthropic 招股書顯示其對 SpaceX／xAI 的 Data Center 合約可隨時削減）；建置速度快、可取得 NVIDIA 最新晶片。</li>
+   <li><b>回本速度：</b>每 GW 營收逾 400 億美元，建置成本低於此數，約一年內可回本。供給者越少，對他越有利。</li>
+  </ul>
+  <h3 style="margin-top:16px">真正的風險在小型 Neocloud</h3>
+  <p>做 Data Center 很賺，新進者大量湧入，但不少公司財務體質本就普通，一進場就重資產、大舉借貸，部分可能以約 15% 利率融資。<b>若整體算力租賃價格未上升甚至下滑</b>，這些公司將面臨嚴重財務壓力，甚至退出市場。</p>
+ </div>
+ <aside class="side note risk"><h3>風險觸發條件</h3><ul style="margin:0"><li>信貸利率持續攀升</li><li>算力租賃價格持平或下跌</li><li>高槓桿 Neocloud 違約或退出</li></ul></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+ <div>
+  <h2>五、台灣供應鏈看四大 CSP：資本支出仍估 +35%</h2>
+  <p>台灣供應鏈的主要客戶仍是四大 CSP。嘉賓估 2027 年 CSP 資本支出成長約 <b>35%</b>，「放緩」主要只有 Microsoft（Amazon 或許也是）。</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>CSP</th><th>雲端服務成長</th><th>資本支出態度</th></tr></thead>
+   <tbody>
+    <tr><td data-l="CSP">Google</td><td data-l="雲端成長">Q2 年增約 81～82%；Q3 年增 103%</td><td data-l="資本支出">非常積極；自由現金流今年轉負（過去 20 年皆為正），但資產負債表與損益表極佳，不在意短期資本支出</td></tr>
+    <tr><td data-l="CSP">Meta</td><td data-l="雲端成長">—</td><td data-l="資本支出">非常積極；Muse 與代理式 AI 為明年觀察點</td></tr>
+    <tr><td data-l="CSP">Microsoft</td><td data-l="雲端成長">Q2、Q3 年增約 30～40%</td><td data-l="資本支出">相對放緩</td></tr>
+    <tr><td data-l="CSP">Amazon</td><td data-l="雲端成長">—</td><td data-l="資本支出">或許放緩</td></tr>
+   </tbody>
+  </table></div>
+  <h3 style="margin-top:18px">Token 需求的想像空間</h3>
+  <p>高盛預估 token 用量到 2030 年成長約 <b>24 倍</b>；華為在研討會上喊出 <b>10 萬倍</b>。差距在於代理式 AI（智能體）的滲透率、可取代的工作範圍，以及其潛在市場（TAM）能擴張到多大。</p>
+ </div>
+ <aside class="side note"><h3>庫存隱憂的本質</h3><p>嘉賓認為不是需求過剩，而是<b>規格改變造成的瓶頸</b>：</p><ul style="margin:0"><li>Blackwell → Vera Rubin：記憶體需求增加，缺口出現</li><li>CoWoS：從 NVIDIA、AMD 擴及各家自研 ASIC，再到 CPU 廠，導致吃緊</li><li>瓶頸可隨時間解決，但需要時間</li></ul><p style="margin:12px 0 0">需求判斷：看<b>算力租賃價格</b>與 Anthropic、OpenAI 的 <b>ARR</b> 是否持續上升。</p></aside>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>六、2027 年台股佈局地圖</h2>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>角度</th><th>主題</th><th>觀察重點</th><th>相關族群</th></tr></thead>
+  <tbody>
+   <tr><td data-l="角度">供應鏈</td><td data-l="主題">NVIDIA Rubin Ultra</td><td data-l="觀察重點">機櫃架構（NVL144／NVL576）與 content value 變化</td><td data-l="相關族群">連接、PCB、載板、CCL、光通訊（光引擎、FAU）、800V DC 電力</td></tr>
+   <tr><td data-l="角度">供應鏈</td><td data-l="主題">Google TPU</td><td data-l="觀察重點">明年 TPU 成長估近 200%</td><td data-l="相關族群">Google TPU 供應鏈，例如聯發科</td></tr>
+   <tr><td data-l="角度">生態系</td><td data-l="主題">代理式 AI 與 token 成長</td><td data-l="觀察重點">Agent AI 普及度：Clawdbot、Meta Muse、Microsoft Windows 與 OpenClaw 的深度結合</td><td data-l="相關族群">若帶動租賃價格續揚，整體 AI 伺服器需求受惠</td></tr>
+   <tr><td data-l="角度">核心持股</td><td data-l="主題">台積電</td><td data-l="觀察重點">2／3 奈米與 CoWoS 產能緊缺、ASP 成長</td><td data-l="相關族群">台積電</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+ <div>
+  <h2>七、台積電展望：成長穩定度與能見度是優勢</h2>
+  <ul>
+   <li><b>產業基準：</b>研究機構預估 2027 年半導體產業成長約 30～35%，嘉賓認為台積電「一定會超過」。</li>
+   <li><b>量價齊揚：</b>AI 比重更高，不只量增，ASP 也提升；未來兩年 organic ASP 成長可能逾 10%，甚至達 15%。</li>
+   <li><b>產能緊缺：</b>2 奈米、3 奈米與 CoWoS 皆非常緊缺，「沒有理由不看好」。</li>
+   <li><b>今年股價相對弱勢的原因：</b>上半年為強勢多頭，許多公司成長率高於台積電，資金追逐高成長股。</li>
+   <li><b>何時顯現優勢：</b>若市場轉為非強勢多頭，台積電成長穩定度高、能見度遠的特質將被重新評價；嘉賓認為看到後年都沒有太大問題。</li>
+  </ul>
+ </div>
+ <aside class="side note"><h3>一句話</h3><p style="margin:0">強多頭時比「成長率」，台積電相對落後；震盪盤時比「確定性」，台積電優勢浮現。</p></aside>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>八、後續追蹤清單</h2>
+ <ul class="check">
+  <li>美國信貸市場利差與 Neocloud 債券殖利率（以 CoreWeave 約 15% 為參考）</li>
+  <li>GPU 算力租賃價格走勢</li>
+  <li>四大 CSP 季度資本支出指引，特別是 Google、Meta</li>
+  <li>Google Cloud 年增率能否維持在 80～100% 區間</li>
+  <li>Anthropic、OpenAI 的 ARR 成長</li>
+  <li>Rubin Ultra 機櫃規格定案（NVL144／NVL576）</li>
+  <li>記憶體缺口（目前約 30%）與合約價是否見頂</li>
+  <li>光引擎、FAU、800V DC 的導入時程</li>
+  <li>Google TPU 出貨與聯發科等供應鏈營收</li>
+  <li>台積電 2／3 奈米、CoWoS 擴產與 ASP 變化</li>
+ </ul>
+ <div class="note risk" style="margin-top:8px"><h3>主要風險</h3><ul style="margin:0"><li><span class="tag r">資金</span>信貸成本續升，Data Center 融資受阻，進而影響建置需求。</li><li><span class="tag r">價格</span>算力租賃價格下滑，高槓桿 Neocloud 出現財務危機。</li><li><span class="tag r">週期</span>記憶體價格見頂引發韓股與記憶體族群修正，外溢至亞洲 AI 股。</li><li><span class="tag r">政策</span>美國選舉後對 AI Data Center 建置要求增加。</li></ul></div>
+</div></section>
+</main>
+
+<footer class="band foot"><div class="wrap">
+ <p>說明：本筆記依訪談逐字稿整理，數字皆為受訪者口述之估計，未經獨立查證。逐字稿中「MIT」的半導體成長預估、「Muse」「Clawdbot」「OpenClaw」等名稱照原稿記錄，可能有聽寫誤差。本筆記僅供研究參考，不構成投資建議。</p>
+</div></footer>
+
+<script>
+{
+ const rows=[
+  ["Google TPU","明年成長",200,null],
+  ["Google Cloud","Q3 年增",103,null],
+  ["追蹤之台股公司","明年獲利成長",60,">"],
+  ["四大 CSP","資本支出",35,null],
+  ["台積電","營收成長",35,">"],
+  ["半導體產業","營收成長",30,35],
+  ["台積電 ASP","organic 成長",10,15]
+ ];
+ const max=200,el=document.getElementById("bars");
+ el.innerHTML=rows.map(([a,b,v,x])=>{
+  const hi=typeof x==="number"?x:v;
+  const label=x===">"?`> ${v}%`:typeof x==="number"?`${v}～${x}%`:`${v}%`;
+  const cls=typeof x==="number"?"fill rng":"fill";
+  return `<span class="t">${a}<small>${b}</small></span><div class="track"><div class="${cls}" style="width:${hi/max*100}%"></div></div><span class="v">${label}</span>`;
+ }).join("");
+}
+</script>
